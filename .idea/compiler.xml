@@ -7,6 +7,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="Api_Gateway" />
+        <module name="Autenticacion" />
       </profile>
       <profile name="Annotation profile for Microservicios" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -16,7 +17,6 @@
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.32/lombok-1.18.32.jar" />
         </processorPath>
         <module name="Admisiones" />
-        <module name="Autenticacion" />
       </profile>
     </annotationProcessing>
   </component>

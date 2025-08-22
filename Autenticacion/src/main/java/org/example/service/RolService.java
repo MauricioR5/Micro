@@ -7,11 +7,14 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class RolService {
     @Autowired
     private RolRepository rolRepository;
+
+    private static final Set<String> ROLES_PERMITIDOS = Set.of("SUPER_USUARIO", "ADMIN", "ADMISIONES");
 
     public List<Rol> getAllRoles() {
         return rolRepository.findAll();
@@ -26,11 +29,17 @@ public class RolService {
     }
 
     public Rol saveRol(Rol rol) {
+        if (!ROLES_PERMITIDOS.contains(rol.getNombre())) {
+            throw new IllegalArgumentException("Rol no permitido: " + rol.getNombre());
+        }
         return rolRepository.save(rol);
     }
 
     public void deleteRol(Integer id) {
         rolRepository.deleteById(id);
     }
-}
 
+    public boolean isRolPermitido(String nombre) {
+        return ROLES_PERMITIDOS.contains(nombre);
+    }
+}

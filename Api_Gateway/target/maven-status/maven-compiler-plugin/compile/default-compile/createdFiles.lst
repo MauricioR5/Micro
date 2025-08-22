@@ -1,1 +1,4 @@
+org\example\config\CorsConfig.class
+org\example\config\GatewayConfig.class
+org\example\config\FiltroJwtGateway.class
 org\example\Main.class

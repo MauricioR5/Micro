@@ -15,7 +15,11 @@ public class AuthService {
         Optional<Usuario> userOpt = usuarioRepository.findByUsuario(usuario);
         if (userOpt.isPresent() && userOpt.get().getContrasena().equals(contrasena)) {
             Usuario user = userOpt.get();
-            if (user.getRoles() != null && user.getRoles().stream().anyMatch(r -> "SUPER_USUARIO".equalsIgnoreCase(r.getNombre()))) {
+            if (user.getRoles() != null && user.getRoles().stream().anyMatch(r ->
+                "SUPER_USUARIO".equalsIgnoreCase(r.getNombre()) ||
+                "ADMIN".equalsIgnoreCase(r.getNombre()) ||
+                "ADMISIONES".equalsIgnoreCase(r.getNombre())
+            )) {
                 return userOpt;
             }
         }

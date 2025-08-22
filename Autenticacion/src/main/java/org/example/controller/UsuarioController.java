@@ -4,6 +4,7 @@ import org.example.model.Usuario;
 import org.example.model.Rol;
 import org.example.service.UsuarioService;
 import org.example.service.RolService;
+import org.example.dto.CreateUsuarioDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,18 +34,19 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public ResponseEntity<Usuario> createUsuario(@RequestBody Usuario usuario) {
-        // Si se envían roles, buscar los roles por nombre y asignarlos
-        if (usuario.getRoles() != null && !usuario.getRoles().isEmpty()) {
-            Set<Rol> rolesPersistidos = new HashSet<>();
-            for (Rol rol : usuario.getRoles()) {
-                Rol rolPersistido = rolService.getRolByNombre(rol.getNombre());
-                if (rolPersistido != null) {
-                    rolesPersistidos.add(rolPersistido);
-                }
-            }
-            usuario.setRoles(rolesPersistidos);
+    public ResponseEntity<?> createUsuario(@RequestBody CreateUsuarioDto createUsuarioDto) {
+        if (!rolService.isRolPermitido(createUsuarioDto.getRolNombre())) {
+            return ResponseEntity.badRequest().body("Rol no permitido: " + createUsuarioDto.getRolNombre());
         }
+        Usuario usuario = new Usuario();
+        usuario.setUsuario(createUsuarioDto.getUsuario());
+        usuario.setContrasena(createUsuarioDto.getContrasena());
+        Set<Rol> roles = new HashSet<>();
+        Rol rol = rolService.getRolByNombre(createUsuarioDto.getRolNombre());
+        if (rol != null) {
+            roles.add(rol);
+        }
+        usuario.setRoles(roles);
         Usuario savedUsuario = usuarioService.saveUsuario(usuario);
         return ResponseEntity.ok(savedUsuario);
     }
@@ -55,4 +57,3 @@ public class UsuarioController {
         return ResponseEntity.noContent().build();
     }
 }
-

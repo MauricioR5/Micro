@@ -1,5 +1,7 @@
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\service\AuthService.java
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\util\JwtUtil.java
+C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\model\SessionLog.java
+C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\config\CorsConfig.java
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\Main.java
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\service\UsuarioService.java
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\model\Usuario.java
@@ -10,6 +12,10 @@ C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\co
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\model\Rol.java
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\controller\RolController.java
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\controller\UsuarioController.java
+C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\controller\SessionLogController.java
+C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\dto\CreateUsuarioDto.java
+C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\repository\SessionLogRepository.java
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\service\RolService.java
+C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\service\SessionLogService.java
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\dto\LoginRequestDto.java
 C:\Users\lab-dav-pc10\Documents\Micro\Autenticacion\src\main\java\org\example\repository\RolRepository.java

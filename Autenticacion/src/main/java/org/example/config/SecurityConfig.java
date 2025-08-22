@@ -6,6 +6,9 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -13,23 +16,23 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.disable())
+            .csrf(csrf -> csrf.disable()) // Deshabilitar CSRF globalmente
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.GET, "/usuarios").permitAll()
-                .requestMatchers(HttpMethod.POST, "/usuarios").permitAll()
-                .requestMatchers(HttpMethod.DELETE, "/usuarios").permitAll()
-                .requestMatchers(HttpMethod.GET, "/roles").permitAll()
-                .requestMatchers(HttpMethod.POST, "/roles").permitAll()
-                .requestMatchers(HttpMethod.DELETE, "/roles").permitAll()
-                .requestMatchers(HttpMethod.GET, "/usuarios/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/usuarios/**").permitAll()
-                .requestMatchers(HttpMethod.DELETE, "/usuarios/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/roles/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/roles/**").permitAll()
-                .requestMatchers(HttpMethod.DELETE, "/roles/**").permitAll()
-                .requestMatchers("/auth/login").permitAll()
-                .anyRequest().authenticated()
+                .anyRequest().permitAll() // Permitir todas las rutas
             );
         return http.build();
+    }
+
+    @Bean
+    public UrlBasedCorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.addAllowedOrigin("*");
+        config.addAllowedHeader("*");
+        config.addAllowedMethod("*");
+        config.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
     }
 }
